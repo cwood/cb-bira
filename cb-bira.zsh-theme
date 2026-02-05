@@ -15,7 +15,7 @@ local git_branch='$(git_prompt_info)%{$reset_color%}'
 local hg_branch='$(hg_prompt_info)%{$reset_color%}'
 
 PROMPT="╭─${user_host} ${current_dir} ★ ${git_branch}${hg_branch}
-╰─%B%{$fg[blue]%}♥%b "
+╰─%{$fg[blue]%}♥%{$reset_color%} "
 RPS1="${return_code}"
 
 ZSH_THEME_GIT_PROMPT_PREFIX="%{$fg[yellow]%}‹"
