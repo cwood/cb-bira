@@ -11,10 +11,17 @@ else
     rvm_ruby='%{$fg[red]%}‹$(rbenv version | sed -e "s/ (set.*$//")›%{$reset_color%}'
   fi
 fi
+# A function rather than inline ${VIRTUAL_ENV:+...}: the `}` in %{...%} would
+# close the parameter expansion early.
+function venv_prompt_info() {
+  [[ -n $VIRTUAL_ENV ]] || return
+  print -rn -- "%{$fg[cyan]%}venv(${${VIRTUAL_ENV:h}/#$HOME/~})%{$reset_color%} "
+}
+local venv='$(venv_prompt_info)'
 local git_branch='$(git_prompt_info)%{$reset_color%}'
 local hg_branch='$(hg_prompt_info)%{$reset_color%}'
 
-PROMPT="╭─${user_host} ${current_dir} ★ ${git_branch}${hg_branch}
+PROMPT="╭─${venv}${user_host} ${current_dir} ★ ${git_branch}${hg_branch}
 ╰─%{$fg[blue]%}♥%{$reset_color%} "
 RPS1="${return_code}"
 
